@@ -1,25 +1,24 @@
 <template>
-      <div v-if="pgLoading" class="loadingLogo">
-    <img src="/assets/img/logo/charity-logo.png" alt="children's heart logo" />
-  </div>
-    <div v-else class="">
+    <div v-if="pgLoading" class="loadingLogo">
+        <img src="/assets/img/logo/charity-logo.png" alt="children's heart logo" />
+    </div>
+    <div v-else class="pt-5">
 
         <section class="counter-area pt-100 pb-60">
             <div class="container">
                 <div class="row">
-                    
+
                     <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6 mb-30">
                         <div class="counetrs text-center wow fadeInUp2 animated" data-wow-delay=".1s">
                             <div class="counetrs__icon mb-20">
                                 <i class="flaticon-social-care"></i>
                             </div>
                             <div v-if="pgLoading" class="webkit-animation webkit-100-70"></div>
-                            <h1 :style="($i18n.locale == 'en') ? 'direction:rtl' : ''" 
-                                v-if="!pgLoading">
+                            <h1 :style="($i18n.locale == 'en') ? 'direction:rtl' : ''" v-if="!pgLoading">
                                 <span class="counter">{{ projects }}</span> +
                             </h1>
                             <p>{{ $t('counter.projects') }}</p>
-                            <p><br/></p>
+                            <p><br /></p>
                         </div>
                     </div>
 
@@ -29,12 +28,11 @@
                                 <i class="flaticon-donation"></i>
                             </div>
                             <div v-if="pgLoading" class="webkit-animation webkit-100-70"></div>
-                            <h1 :style="($i18n.locale == 'en') ? 'direction:rtl' : ''" 
-                                v-if="!pgLoading">
+                            <h1 :style="($i18n.locale == 'en') ? 'direction:rtl' : ''" v-if="!pgLoading">
                                 <span class="counter">{{ clients }}</span> +
                             </h1>
                             <p>{{ $t('counter.clients') }}</p>
-                            <p><br/></p>
+                            <p><br /></p>
                         </div>
                     </div>
 
@@ -44,12 +42,11 @@
                                 <i class="flaticon-charity"></i>
                             </div>
                             <div v-if="pgLoading" class="webkit-animation webkit-100-70"></div>
-                            <h1 :style="($i18n.locale == 'en') ? 'direction:rtl' : ''" 
-                                v-if="!pgLoading">
+                            <h1 :style="($i18n.locale == 'en') ? 'direction:rtl' : ''" v-if="!pgLoading">
                                 <span class="counter">{{ orphans }}</span> +
                             </h1>
                             <p>{{ $t('counter.orphans') }}</p>
-                            <p><br/></p>
+                            <p><br /></p>
                         </div>
                     </div>
 
@@ -59,12 +56,11 @@
                                 <i class="flaticon-community"></i>
                             </div>
                             <div v-if="pgLoading" class="webkit-animation webkit-100-70"></div>
-                            <h1 :style="($i18n.locale == 'en') ? 'direction:rtl' : ''" 
-                                v-if="!pgLoading">
+                            <h1 :style="($i18n.locale == 'en') ? 'direction:rtl' : ''" v-if="!pgLoading">
                                 <span class="counter">{{ donations }}</span> +
                             </h1>
                             <p>{{ $t('counter.donations') }}</p>
-                            <p><br/></p>
+                            <p><br /></p>
                         </div>
                     </div>
 
@@ -94,11 +90,11 @@ export default {
     watch: {},
     created() {
         //     
-        if(localStorage.getItem('locale')) {
+        if (localStorage.getItem('locale')) {
             this.locale = localStorage.getItem('locale');
-        }   
+        }
 
-        this.fetchData();  
+        this.fetchData();
     },
     methods: {
         //
@@ -108,7 +104,7 @@ export default {
                 'X-Requested-With': 'XMLHttpRequest', // security to prevent CSRF attacks
             };
             const options = {
-                url: window.baseURL+'/settings',
+                url: window.baseURL + '/settings',
                 method: 'GET',
                 data: {},
                 params: {
@@ -116,15 +112,15 @@ export default {
                 }
             }
             this.$axios(options)
-            .then(res => {
-                this.pgLoading = false;
-                this.projects = res.data.projects;
-                this.clients = res.data.clients;
-                this.orphans = res.data.orphans;
-                this.donations = res.data.donations;
-            })
-            .catch(() => { })
-            .finally(() => { });
+                .then(res => {
+                    this.pgLoading = false;
+                    this.projects = res.data.projects;
+                    this.clients = res.data.clients;
+                    this.orphans = res.data.orphans;
+                    this.donations = res.data.donations;
+                })
+                .catch(() => { })
+                .finally(() => { });
         }
     },
 }
@@ -132,5 +128,4 @@ export default {
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped>
-</style>
+<style scoped></style>
