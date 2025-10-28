@@ -15,24 +15,24 @@
             </div>
           </div>
 
-          <div class="col-10 col-lg-8 d-flex">
-            <marquee
-              behavior="scroll"
-              :direction="locale == 'ar' ? 'right' : 'left'"
-              onmouseover="this.stop();"
-              onmouseout="this.start();"
-              style="color: #000; padding: 3px"
-            >
-              <router-link
-                v-for="(li, idx) in links"
-                :key="idx"
-                :aria-label="li.name_en"
-                :to="'/projects/' + li.link"
-                style="color: #fff; margin-left: 30px; font-weight: bold"
-              >
+          <div class="col-10 col-lg-8 d-flex text-center">
+            <!-- <marquee behavior="scroll" :direction="locale == 'ar' ? 'right' : 'left'" onmouseover="this.stop();"
+              onmouseout="this.start();" style="color: #000; padding: 3px">
+              <router-link v-for="(li, idx) in links" :key="idx" :aria-label="li.name_en" :to="'/projects/' + li.link"
+                style="color: #fff; margin-left: 30px; font-weight: bold">
                 &nbsp; {{ locale == "ar" ? li.name_ar : li.name_en }}&nbsp;
               </router-link>
-            </marquee>
+            </marquee> -->
+            <!-- <router-link v-for="(li, idx) in links" :key="idx" :aria-label="li.name_en" :to="'/projects/' + li.link"
+              style="color: #fff; margin-inline: auto; font-weight: bold" class="text-center">
+              &nbsp; {{ locale == "ar" ? li.name_ar : li.name_en }}&nbsp;
+            </router-link> -->
+
+            <router-link :key="links.length - 1" :aria-label="links[links.length - 1].name_en"
+              :to="'/projects/' + links[links.length - 1].link"
+              style="color: #fff; margin-inline: auto; font-weight: bold" class="text-center">
+              &nbsp; {{ locale == "ar" ? links[links.length - 1].name_ar : links[links.length - 1].name_en }}&nbsp;
+            </router-link>
           </div>
 
           <div class="col-2 col-lg-2">
@@ -48,14 +48,14 @@
                     </span>
                     <ul class="submenu">
                       <li>
-                        <a href="javascript:;" @click="changeLang(1)" aria-label="arabic language" >
-                          <img src="/assets/img/ar.png" loading="lazy"/>
+                        <a href="javascript:;" @click="changeLang(1)" aria-label="arabic language">
+                          <img src="/assets/img/ar.png" loading="lazy" />
                           {{ $t("app.arabic") }}
                         </a>
                       </li>
                       <li>
                         <a href="javascript:;" @click="changeLang(2)" aria-label="english language">
-                          <img src="/assets/img/en.png" loading="lazy"/>
+                          <img src="/assets/img/en.png" loading="lazy" />
                           {{ $t("app.english") }}
                         </a>
                       </li>
@@ -75,13 +75,18 @@
           <!-- <div
           class="col-xl-3 col-lg-3 col-md-6 col-7 d-flex align-items-center p-0"
           > -->
-          <div class="hamburger-menu col-1 d-md-inline-block d-xl-none">
+          <div class="hamburger-menu d-flex align-items-center col-1 d-xl-none">
+            <div class="logo">
+              <router-link :to="{ name: 'home' }" class="logo-img" aria-label="charity logo">
+                <img src="/assets/img/logo/charity-logo.png" alt="charity logo" loading="lazy" />
+              </router-link>
+            </div>
             <a href="javascript:void(0);" aria-label="menu icon">
               <i class="far fa-bars"></i>
             </a>
           </div>
 
-          <div class="logo">
+          <!-- <div class="logo">
             <router-link :to="{ name: 'home' }" class="logo-img" aria-label="charity logo">
               <img
                 src="/assets/img/logo/charity-logo.png"
@@ -90,93 +95,184 @@
                 loading="lazy"
               />
             </router-link>
-          </div>
+          </div> -->
           <!-- </div> -->
 
-          <div
-            class="col-xl-6 col-lg-5 d-none d-lg-block text-lg-center text-xl-right"
-          >
+          <div class="col-xl-9 col-lg-8 d-none d-lg-block text-lg-center text-xl-right">
+
             <div class="main-menu d-none d-xl-block">
-              <nav>
+              <nav class="nav-items">
+                <div class="logo">
+                  <router-link :to="{ name: 'home' }" class="logo-img" aria-label="charity logo">
+                    <img src="/assets/img/logo/charity-logo.png" alt="charity logo" loading="lazy" />
+                  </router-link>
+                </div>
+
                 <ul>
                   <li>
-                    <router-link
-                      class=""
-                      :to="'/'"
-                      :class="this.$route.path == '/' ? 'active' : ''"
-                    >
+                    <router-link class="" :to="'/'" :class="this.$route.path == '/' ? 'active' : ''">
                       {{ $t("app.home") }}
                     </router-link>
                   </li>
+                  <li>
+                    <router-link class="" :to="'/'" :class="this.$route.path == '/' ? 'active' : ''">
+                      {{ $t("app.urgent_relief") }}
+                    </router-link>
+                  </li>
+                  <li>
+                    <router-link class="" :to="'#'" :class="this.$route.path == '/categories' ? 'active' : ''">
+                      {{ $t("app.support_and_relief") }}
+                    </router-link>
+                    <ul class="submenu projectsProgress" style="">
+                      <li>
+                        <router-link class="" :to="'/notMongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.building_hospitals_and_medical_centers") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.performing_urgent_surgical_operations") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.providing_medical_equipment") }}
+                        </router-link>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    <router-link class="" :to="'#'" :class="this.$route.path == '/categories' ? 'active' : ''">
+                      {{ $t("app.support_and_care") }}
+                    </router-link>
+                    <ul class="submenu projectsProgress" style="">
+                      <li>
+                        <router-link class="" :to="'/notMongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.providing_medicines") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.providing_and_replacing_heart_devices") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.conducting_examinations_and_diagnosis") }}
+                        </router-link>
+                      </li>
+                    </ul>
+                  </li>
+
                   <!-- <li>
                     <router-link
                       class=""
-                      :to="'/orphans'"
+                      :to="'/orphans'"  
                       :class="this.$route.path == '/orphans' ? 'active' : ''"
                     >
                       {{ $t("app.orphans") }}
                     </router-link>
                   </li> -->
                   <li>
-                    <router-link
-                      class=""
-                      :to="'#'"
-                      :class="this.$route.path == '/categories' ? 'active' : ''"
-                    >
+                    <router-link class="" :to="'#'" :class="this.$route.path == '/categories' ? 'active' : ''">
                       {{ $t("app.projects") }}
                     </router-link>
                     <ul class="submenu projectsProgress" style="">
                       <li>
-                        <router-link
-                          class=""
-                          :to="'/notMongezProjects'"
-                          :class="
-                            this.$route.path == '/categories' ? 'active' : ''
-                          "
-                        >
-                          {{ $t("app.notCompletedProjects") }}
+                        <router-link class="" :to="'/notMongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.performing_surgical_operations") }}
                         </router-link>
                       </li>
                       <li>
-                        <router-link
-                          class=""
-                          :to="'/mongezProjects'"
-                          :class="
-                            this.$route.path == '/categories' ? 'active' : ''
-                          "
-                        >
-                          {{ $t("app.completedProjects") }}
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.support_and_care_for_children_with_heart_disease") }}
                         </router-link>
                       </li>
                     </ul>
                   </li>
+
                   <li>
-                    <router-link
-                      class=""
-                      :to="'/news'"
-                      :class="this.$route.path == '/news' ? 'active' : ''"
-                    >
-                      {{ $t("app.news") }}
+                    <router-link class="" :to="'/'" :class="this.$route.path == '/' ? 'active' : ''">
+                      {{ $t("app.zakat_and_charity") }}
                     </router-link>
                   </li>
+
                   <li>
-                    <router-link
-                      class=""
-                      to="#"
-                      :class="this.$route.path == '/about' ? 'active' : ''"
-                    >
+                    <router-link class="" :to="'#'" :class="this.$route.path == '/categories' ? 'active' : ''">
+                      {{ $t("app.endowments") }}
+                    </router-link>
+                    <ul class="submenu projectsProgress" style="">
+                      <li>
+                        <router-link class="" :to="'/notMongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.general_sustainability_endowment") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.childrens_heart_endowment") }}
+                        </router-link>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li>
+                    <router-link class="" :to="'#'" :class="this.$route.path == '/categories' ? 'active' : ''">
+                      {{ $t("app.services") }}
+                    </router-link>
+                    <ul class="submenu projectsProgress" style="">
+                      <li>
+                        <router-link class="" :to="'/notMongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.design_a_project") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.dedicate_a_donation") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.volunteer_request") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/mongezProjects'" :class="this.$route.path == '/categories' ? 'active' : ''
+                          ">
+                          {{ $t("app.zakat_calculator_in_the_header_and_here_as_well") }}
+                        </router-link>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <!-- <li>
+                    <router-link class="" :to="'/news'" :class="this.$route.path == '/news' ? 'active' : ''">
+                      {{ $t("app.news") }}
+                    </router-link>
+                  </li> -->
+                  <li>
+                    <router-link class="" to="#" :class="this.$route.path == '/about' ? 'active' : ''">
                       {{ $t("app.about") }}
                     </router-link>
                     <ul class="submenu about">
-                      <li>
-                        <router-link
-                          class=""
-                          :to="'/about'"
-                          :class="this.$route.path == '/about' ? 'active' : ''"
-                        >
+                      <!-- <li>
+                        <router-link class="" :to="'/about'" :class="this.$route.path == '/about' ? 'active' : ''">
                           {{ $t("app.about") }}
                         </router-link>
-                      </li>
+                      </li> -->
                       <!-- <li>
                                                 <router-link 
                                                     class="" 
@@ -185,85 +281,58 @@
                                                 </router-link>
                                             </li> -->
                       <li>
-                        <router-link
-                          class=""
-                          :to="'/directors'"
-                          :class="
-                            this.$route.path == '/directors' ? 'active' : ''
-                          "
-                        >
-                          {{ $t("app.directors") }}
+                        <router-link class="" :to="'/news'" :class="this.$route.path == '/news' ? 'active' : ''
+                          ">
+                          {{ $t("app.news") }}
                         </router-link>
                       </li>
                       <li>
-                        <router-link
-                          class=""
-                          :to="'/achievements'"
-                          :class="
-                            this.$route.path == '/achievements' ? 'active' : ''
-                          "
-                        >
-                          {{ $t("app.achievements") }}
+                        <router-link class="" :to="'/achievements'" :class="this.$route.path == '/achievements' ? 'active' : ''
+                          ">
+                          {{ $t("app.about_us") }}
                         </router-link>
                       </li>
                       <li>
-                        <router-link
-                          class=""
-                          :to="'/gallery'"
-                          :class="
-                            this.$route.path == '/gallery' ? 'active' : ''
-                          "
-                        >
-                          {{ $t("app.gallery") }}
+                        <router-link class="" :to="'/contacts'" :class="this.$route.path == '/contacts' ? 'active' : ''
+                          ">
+                          {{ $t("app.contact_us") }}
                         </router-link>
                       </li>
                       <li>
-                        <router-link
-                          class=""
-                          :to="'/videos'"
-                          :class="this.$route.path == '/videos' ? 'active' : ''"
-                        >
-                          {{ $t("app.videos") }}
+                        <router-link class="" :to="'/videos'" :class="this.$route.path == '/videos' ? 'active' : ''">
+                          {{ $t("app.basic_system") }}
+                        </router-link>
+                      </li>
+                      <li>
+                        <router-link class="" :to="'/videos'" :class="this.$route.path == '/videos' ? 'active' : ''">
+                          {{ $t("app.board_of_directors") }}
                         </router-link>
                       </li>
                     </ul>
                   </li>
-                  <li>
-                    <router-link
-                      class=""
-                      :to="'/contacts'"
-                      :class="this.$route.path == '/contacts' ? 'active' : ''"
-                    >
+                  <!-- <li>
+                    <router-link class="" :to="'/contacts'" :class="this.$route.path == '/contacts' ? 'active' : ''">
                       {{ $t("app.contact_us") }}
                     </router-link>
                   </li>
                   <li>
-                    <router-link
-                      class=""
-                      :to="'/projectNomination'"
-                      :class="this.$route.path == '/projectNomination' ? 'active' : ''"
-                    >
+                    <router-link class="" :to="'/projectNomination'"
+                      :class="this.$route.path == '/projectNomination' ? 'active' : ''">
                       {{ $t("app.projectNomination") }}
                     </router-link>
                   </li>
                   <li>
-                    <router-link
-                      class=""
-                      :to="'/donationVouchers'"
-                      :class="this.$route.path == '/donationVouchers' ? 'active' : ''"
-                    >
+                    <router-link class="" :to="'/donationVouchers'"
+                      :class="this.$route.path == '/donationVouchers' ? 'active' : ''">
                       {{ $t("app.donationVouchers") }}
                     </router-link>
                   </li>
                   <li>
-                    <router-link
-                      class=""
-                      :to="'/volunteerRequest'"
-                      :class="this.$route.path == '/volunteerRequest' ? 'active' : ''"
-                    >
+                    <router-link class="" :to="'/volunteerRequest'"
+                      :class="this.$route.path == '/volunteerRequest' ? 'active' : ''">
                       {{ $t("app.volunteerRequest") }}
                     </router-link>
-                  </li>
+                  </li> -->
                   <!-- <li
                     v-if="urgent"
                     style="padding-left: 10px; padding-right: 10px"
@@ -277,73 +346,43 @@
             </div>
           </div>
 
-          <div class="col-xl-3 col-lg-3 col-md-3 col-10 nav-icon-section">
+          <div class="col-xl-3 col-lg-3 col-md-3 col-5 nav-icon-section">
             <!-- Zakat Calculator icon -->
             <div class="nav-tools-icon d-md-block">
-              <a
-                href="javascript:;"
-                data-toggle="modal"
-                data-target="#Zakat-modal"
-                aria-label="zakah calculator"
-              >
-                <i
-                  class="fal fa-balance-scale-left"
-                  data-toggle="tooltip"
-                  data-placement="bottom"
-                  :title="$t('app.calcluate_zahat')"
-                >
+              <a href="javascript:;" data-toggle="modal" data-target="#Zakat-modal" aria-label="zakah calculator">
+                <i class="fal fa-balance-scale-left" data-toggle="tooltip" data-placement="bottom"
+                  :title="$t('app.calcluate_zahat')">
                 </i>
               </a>
             </div>
 
             <!-- Zakat Calculator Modal -->
-            <div
-              class="modal fade"
-              id="Zakat-modal"
-              tabindex="-1"
-              role="dialog"
-              aria-labelledby="Zakat-modal"
-              aria-hidden="true"
-            >
+            <div class="modal fade" id="Zakat-modal" tabindex="-1" role="dialog" aria-labelledby="Zakat-modal"
+              aria-hidden="true">
               <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
-                    <button
-                      type="button"
-                      class="close"
-                      data-dismiss="modal"
-                      aria-label="Close"
-                    >
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                       <span aria-hidden="true">&times;</span>
                     </button>
                   </div>
                   <div class="modal-body">
-                    <img class="banner" src="/assets/img/zakah.jpg" alt="zahah" loading="lazy"/>
+                    <img class="banner" src="/assets/img/zakah.jpg" alt="zahah" loading="lazy" />
                     <form @submit.prevent>
                       <div class="row">
                         <div class="col-12">
                           <div class="input-area mb-30">
-                            <input
-                              type="text"
-                              class="form-control zakat-calc-field mt-3"
-                              :placeholder="$t('app.enterAmount')"
-                              @keypress="calculate_result = ''"
-                              v-model="calculate_amount"
-                            />
+                            <input type="text" class="form-control zakat-calc-field mt-3"
+                              :placeholder="$t('app.enterAmount')" @keypress="calculate_result = ''"
+                              v-model="calculate_amount" />
                           </div>
                         </div>
                         <div class="col-12 payment-inner">
-                          <button
-                            @click="calculate"
-                            class="theme_btn theme_btn_bg zakat-calc-btn"
-                          >
+                          <button @click="calculate" class="theme_btn theme_btn_bg zakat-calc-btn">
                             {{ $t("app.calculate_zakaah") }}
                           </button>
                         </div>
-                        <div
-                          v-if="calculate_result"
-                          class="col-12 zakat-calc-result"
-                        >
+                        <div v-if="calculate_result" class="col-12 zakat-calc-result">
                           {{ $t("app.amount_of_zakaah_is") }}:<br /><br />
                           <span> {{ calculate_result }}</span>
                           {{ $t("app.kwd") }}
@@ -357,10 +396,7 @@
                               ></i
                             ></span>
                           </button> -->
-                          <button
-                            class="theme_btn theme_btn_bg mt-4 w-100"
-                            @click="addToCart()"
-                          >
+                          <button class="theme_btn theme_btn_bg mt-4 w-100" @click="addToCart()">
                             {{ $t("app.donate_Now") }}
                           </button>
                         </div>
@@ -388,21 +424,11 @@
               </router-link>
             </div> -->
             <!-- <div class="handle-icon"></div> -->
-            
+
             <!-- Search icon -->
             <div class="main-menu nav-tools-icon d-md-block lang-icon">
-              <a
-                data-toggle="modal"
-                data-target="#search-modal"
-                href="javascript:;"
-                aria-label="search icon"
-              >
-                <i
-                  class="far fa-search"
-                  data-toggle="tooltip"
-                  data-placement="bottom"
-                  :title="$t('app.search')"
-                >
+              <a data-toggle="modal" data-target="#search-modal" href="javascript:;" aria-label="search icon">
+                <i class="far fa-search" data-toggle="tooltip" data-placement="bottom" :title="$t('app.search')">
                 </i>
               </a>
             </div>
@@ -462,46 +488,30 @@
               </a>
             </div> -->
 
-           
+
 
             <!-- Zakat Donations Modal -->
-            <div
-              class="modal fade donation-popup"
-              id="donation-modal"
-              tabindex="-1"
-              role="dialog"
-              aria-labelledby="donation-modal"
-              aria-hidden="true"
-            >
+            <div class="modal fade donation-popup" id="donation-modal" tabindex="-1" role="dialog"
+              aria-labelledby="donation-modal" aria-hidden="true">
               <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
-                    <button
-                      type="button"
-                      class="close"
-                      data-dismiss="modal"
-                      aria-label="Close"
-                    >
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                       <span aria-hidden="true">&times;</span>
                     </button>
                   </div>
                   <div class="modal-body">
-                    <div
-                      class="doante-select-area donate-select-area-04 text-center white-bg wow fadeInUp2 animated"
-                      data-wow-delay=".1s"
-                      style="
+                    <div class="doante-select-area donate-select-area-04 text-center white-bg wow fadeInUp2 animated"
+                      data-wow-delay=".1s" style="
                         visibility: visible;
                         animation-delay: 0.1s;
                         animation-name: fadeInUp2;
-                      "
-                    >
+                      ">
                       <div class="section-title text-left mb-45">
                         <h6>
-                          <span
-                            :style="[locale == 'en' ? { left: 'auto' } : {}]"
-                            ><i class="fas fa-heart"></i
-                          ></span>
-                          {{ $t("app.general_donation") }}
+                          <span :style="[locale == 'en' ? { left: 'auto' } : {}]"><i class="fas fa-heart"></i></span>
+                          <!-- {{ $t("app.general_donation") }} -->
+                          {{ $t("app.zakat_and_charity_funds") }}
                         </h6>
                         <h2>{{ $t("app.donation_values_types") }}</h2>
                       </div>
@@ -510,11 +520,7 @@
                           <option value="Select Fund">
                             {{ $t("app.donation_types") }}
                           </option>
-                          <option
-                            v-for="(row, index) in types"
-                            :key="index"
-                            :value="row.name"
-                          >
+                          <option v-for="(row, index) in types" :key="index" :value="row.name">
                             {{ row.name }}
                           </option>
                         </select>
@@ -523,19 +529,11 @@
                             $t("app.donation_types")
                           }}</span>
                           <ul class="list">
-                            <li
-                              data-value="Select Fund"
-                              class="option selected"
-                            >
+                            <li data-value="Select Fund" class="option selected">
                               {{ $t("app.donation_types") }}
                             </li>
-                            <li
-                              class="option"
-                              v-for="(row, index) in types"
-                              :key="index"
-                              @click="changeType(row.id)"
-                              :data-value="row.name"
-                            >
+                            <li class="option" v-for="(row, index) in types" :key="index" @click="changeType(row.id)"
+                              :data-value="row.name">
                               {{ row.name }}
                             </li>
                           </ul>
@@ -543,65 +541,40 @@
                       </div>
                       <div class="donate-cart pos-rel mb-10">
                         <form class="donate-btn pos-rel" action="">
-                          <input
-                            type="number"
-                            min="1"
-                            class="input-donat"
-                            v-model="custom_amount"
-                            :placeholder="$t('app.enter_amount')"
-                          />
+                          <input type="number" min="1" class="input-donat" v-model="custom_amount"
+                            :placeholder="$t('app.enter_amount')" />
                         </form>
                         <div class="plus-minus">
-                          <div
-                            :style="[
+                          <div :style="[
+                            locale == 'ar'
+                              ? { right: '0px' }
+                              : { left: '0px' },
+                          ]" class="cart inc">
+                            <i style="padding: 25px" :class="[
                               locale == 'ar'
-                                ? { right: '0px' }
-                                : { left: '0px' },
-                            ]"
-                            class="cart inc"
-                          >
-                            <i
-                              style="padding: 25px"
-                              :class="[
-                                locale == 'ar'
-                                  ? 'far fa-chevron-right'
-                                  : 'far fa-chevron-left',
-                              ]"
-                              @click="incrementCustomAmount()"
-                            ></i>
+                                ? 'far fa-chevron-right'
+                                : 'far fa-chevron-left',
+                            ]" @click="incrementCustomAmount()"></i>
                           </div>
-                          <div
-                            :style="[
+                          <div :style="[
+                            locale == 'ar'
+                              ? { left: '0px' }
+                              : { right: '0px' },
+                          ]" class="cart dec">
+                            <i style="padding: 25px" :class="[
                               locale == 'ar'
-                                ? { left: '0px' }
-                                : { right: '0px' },
-                            ]"
-                            class="cart dec"
-                          >
-                            <i
-                              style="padding: 25px"
-                              :class="[
-                                locale == 'ar'
-                                  ? 'far fa-chevron-left'
-                                  : 'far fa-chevron-right',
-                              ]"
-                              @click="decrementCustomAmount()"
-                            ></i>
+                                ? 'far fa-chevron-left'
+                                : 'far fa-chevron-right',
+                            ]" @click="decrementCustomAmount()"></i>
                           </div>
                         </div>
                       </div>
                       <div class="input-donate mb-10">
-                        <button
-                          class="cont_btn"
-                          v-for="(row, index) in values"
-                          :key="index"
-                          @click="changeAmount(row.id, row.amount)"
-                          :class="
-                            amount_id == row.id && !custom_amount.length
-                              ? 'active'
-                              : ''
-                          "
-                        >
+                        <button class="cont_btn" v-for="(row, index) in values" :key="index"
+                          @click="changeAmount(row.id, row.amount)" :class="amount_id == row.id && !custom_amount.length
+                            ? 'active'
+                            : ''
+                            ">
                           {{ row.amount }}
 
                           <span class="usd" v-if="locale == 'ar'">
@@ -612,12 +585,8 @@
                           </span>
                         </button>
                       </div>
-                      <button
-                        class="theme_btn theme_btn_bg mt-4"
-                        @click="addToCart()"
-                        data-dismiss="modal"
-                        aria-label="Close"
-                      >
+                      <button class="theme_btn theme_btn_bg mt-4" @click="addToCart()" data-dismiss="modal"
+                        aria-label="Close">
                         {{ $t("app.donate_Now") }}
                       </button>
                     </div>
@@ -644,20 +613,15 @@
       </a>
     </div> -->
 
-    <!-- class="theme_btn theme_btn-whatsapp float_Whatsapp theme_btn_bg" -->
+      <!-- class="theme_btn theme_btn-whatsapp float_Whatsapp theme_btn_bg" -->
 
-    <div class="custom-container">
-      <a
-        :href="whatsAppNo"
-        aria-label="whatsApp number"
-        target="_blank"
-        class="float_Whatsapp "
-        style="width: 45px; height: 45px; border-radius: 50%; background-color: #25d366; padding-top: 10px; text-align: center; color: #fff;"
-        >
-        <span :style="[locale == 'en' ? { left: 'auto' } : {}]"
-          ><i class="fab fa-whatsapp" style="font-size: 22px;"></i></span>
-      </a>
-    </div>
+      <div class="custom-container">
+        <a :href="whatsAppNo" aria-label="whatsApp number" target="_blank" class="float_Whatsapp "
+          style="width: 45px; height: 45px; border-radius: 50%; background-color: #25d366; padding-top: 10px; text-align: center; color: #fff;">
+          <span :style="[locale == 'en' ? { left: 'auto' } : {}]"><i class="fab fa-whatsapp"
+              style="font-size: 22px;"></i></span>
+        </a>
+      </div>
     </div>
 
   </div>
@@ -771,7 +735,7 @@ export default {
         .catch(() => {
           this.paymentStatus = 0;
         })
-        .finally(() => {});
+        .finally(() => { });
     },
     calculate() {
       this.calculate_result = (this.calculate_amount * 2.5) / 100;
@@ -818,8 +782,8 @@ export default {
           this.donateNow = res.data.donateNow;
           this.cartCount = res.data.cartCount;
         })
-        .catch(() => {})
-        .finally(() => {});
+        .catch(() => { })
+        .finally(() => { });
     },
 
     // toggle Dropdown
@@ -943,8 +907,8 @@ export default {
         data: {},
       };
       this.$axios(options)
-        .then(() => {})
-        .catch(() => {})
+        .then(() => { })
+        .catch(() => { })
         .finally(() => {
           localStorage.removeItem("access_token");
           localStorage.removeItem("user_image");
@@ -978,8 +942,8 @@ export default {
           this.info = res.data.info;
           this.fetchDonationsValues();
         })
-        .catch(() => {})
-        .finally(() => {});
+        .catch(() => { })
+        .finally(() => { });
     },
 
     fetchDonationsValues() {
@@ -1004,8 +968,8 @@ export default {
 
           this.fetchDonationsTypes();
         })
-        .catch(() => {})
-        .finally(() => {});
+        .catch(() => { })
+        .finally(() => { });
     },
 
     fetchDonationsTypes() {
@@ -1028,8 +992,8 @@ export default {
           this.types = res.data.rows;
           this.type_id = res.data.rows[0].id;
         })
-        .catch(() => {})
-        .finally(() => {});
+        .catch(() => { })
+        .finally(() => { });
     },
 
     // addToCart
@@ -1094,7 +1058,7 @@ export default {
             });
           }
         })
-        .finally(() => {});
+        .finally(() => { });
     },
 
     removeLocalStorage() {
@@ -1122,31 +1086,49 @@ export default {
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-ul.submenu li > a.active {
+ul.submenu li>a.active {
   color: #f8327d !important;
 }
 
+.nav-items {
+  display: flex
+}
+
 .logo {
-  position: absolute;
+  /* position: absolute;
   top: 59px;
   z-index: 100;
   left: 50%;
-  transform: translateX(-50%) !important;
+  transform: translateX(-50%) !important; */
+  width: 90px;
+  display: flex;
+  align-items: center;
+  margin-inline-end: 10px;
 }
 
 .nav-icon-section {
   padding-block: 25px !important;
+  justify-content: flex-end !important;
+  gap: 10px
 }
+
 .col-11 {
   padding-left: 0px !important;
 }
+
 .ltr .col-11 {
   padding-right: 0px !important;
 }
+
+.main-header-area {
+  position: unset !important
+}
+
 @media (min-width: 1200px) {
   .nav-icon-section {
     padding-block: 14px !important;
   }
+
   .ltr .text-xl-right {
     text-align: left !important;
   }
@@ -1156,80 +1138,105 @@ ul.submenu li > a.active {
   .rtl .main-menu ul li {
     margin-left: 15px;
   }
+
   .ltr .main-menu ul li {
     margin-left: 15px;
   }
 }
+
 @media (min-width: 1200px) and (max-width: 1600px) {
   .main-menu nav ul {
-    width: 460px !important;
+    /* width: 460px !important; */
   }
 }
+
+@media (max-width: 1199.98px) {
+  .logo {
+    min-width: 55px;
+  }
+}
+
 @media all and (max-width: 767px) {
+
+
   .rtl .main-header-area .logo-img img {
     width: 110px;
   }
+
   .ltr .main-header-area .logo-img img {
     width: 110px;
   }
+
   .logo-holder {
     margin-top: 23px;
   }
+
   .handle-icon {
     width: 300px !important;
   }
+
   .col-10,
   .col-lg-3,
   .col-md-3,
   .col-xl-3 {
     padding-left: 0 !important;
   }
+
   .ltr .col-10,
   .ltr .col-lg-3,
   .ltr .col-md-3,
   .ltr .col-xl-3 {
     padding-right: 0 !important;
   }
+
   .nav-icon-section {
-display: inline-block;
+    display: inline-block;
+  }
 }
-}
+
 .custom-container {
   width: 90%;
   margin: 0 auto;
 }
+
 .quote-btn {
   min-width: 165px;
   display: flex;
   justify-content: center;
 }
+
 .quote-btn a {
   padding-inline-end: 37%;
   width: 100%;
   text-align: start;
 }
+
 @media all and (min-width: 1280px) {
   .quote-btn {
     display: flex !important;
   }
 }
 
-.float_Donate{
+.float_Donate {
   position: fixed;
   bottom: 30px;
   z-index: 1000;
   right: 2%
 }
-.float_Whatsapp{
+
+.float_Whatsapp {
   position: fixed;
   z-index: 100000;
   left: 115px;
   bottom: 33px;
-} 
+}
+
 @media all and (min-width: 1200px) and (max-width: 1600px) {
-  .projectsProgress, .submenu.projectsProgress , .submenu.about {
+
+  .projectsProgress,
+  .submenu.projectsProgress,
+  .submenu.about {
     width: 180px !important;
   }
 }
-
 </style>

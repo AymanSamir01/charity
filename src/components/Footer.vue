@@ -1,25 +1,13 @@
 <template>
   <div class="">
-    <footer class="footer-area black-bg pos-rel text-center text-md-auto pt-80">
+    <footer class="footer-area black-bg pos-rel text-center text-md-auto pt-50">
       <div class="custom-container">
         <div class="row mb-20">
-          <div
-            class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp2 animated"
-            data-wow-delay=".1s"
-          >
+          <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp2 animated" data-wow-delay=".1s">
             <div class="footer__widget mb-30 text-md-center">
               <div class="footer-log">
-                <a
-                  href="javascript:;"
-                  class="footer-logo"
-                  @click="goHome"
-                  width="200px"
-                >
-                  <img loading="lazy"
-                    src="/assets/img/logo/footer-logo.png"
-                    style="aspect-ratio: 1;"
-                    alt=""
-                  />
+                <a href="javascript:;" class="footer-logo" @click="goHome" width="200px">
+                  <img loading="lazy" src="/assets/img/logo/footer-logo.png" style="aspect-ratio: 1;" alt="" />
                 </a>
               </div>
               <!-- <p v-if="locale == 'ar'">
@@ -45,10 +33,7 @@
             </div>
           </div>
 
-          <div
-            class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp2 animated"
-            data-wow-delay=".3s"
-          >
+          <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp2 animated" data-wow-delay=".3s">
             <div class="footer__widget fot_abot mb-30 pl-40">
               <h5 class="semi-02-title mb-25">{{ $t("footer.fast_links") }}</h5>
               <ul class="fot-list">
@@ -71,10 +56,7 @@
               </ul>
             </div>
           </div>
-          <div
-            class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp2 animated"
-            data-wow-delay=".3s"
-          >
+          <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp2 animated" data-wow-delay=".3s">
             <div class="footer__widget fot_abot mb-30 pl-40">
               <h5 class="semi-02-title mb-25">
                 {{ $t("footer.website_map") }}
@@ -109,10 +91,7 @@
               </ul>
             </div>
           </div>
-          <div
-            class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp2 animated"
-            data-wow-delay=".7s"
-          >
+          <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp2 animated" data-wow-delay=".7s">
             <div class="footer__widget fot_abot mb-30 pl-60">
               <h5 class="semi-02-title mb-25">{{ $t("footer.contact_us") }}</h5>
               <ul class="widget_address_list">
@@ -148,25 +127,16 @@
                     </div>
                     <div class="widget_address__content">
                       <h4 class="semi-02-title">
-                        <a :href="'tel:' + info.body2"
-                          >{{ $t("footer.phone") }}
+                        <a :href="'tel:' + info.body2">{{ $t("footer.phone") }}
                         </a>
                       </h4>
                       <span>
-                        <a
-                          :href="'tel:' + info.body2"
-                          v-if="locale == 'ar'"
-                          v-html="info.body2"
-                        >
+                        <a :href="'tel:' + info.body2" v-if="locale == 'ar'" v-html="info.body2">
                           <!-- {{ info.body2.replace(/<\/?[^>]+(>|$)/g, '').split('').reverse().join('') }} -->
                         </a>
                       </span>
                       <span>
-                        <a
-                          :href="'tel:' + info.body2"
-                          v-if="locale == 'en'"
-                          v-html="info.body2"
-                        ></a>
+                        <a :href="'tel:' + info.body2" v-if="locale == 'en'" v-html="info.body2"></a>
                       </span>
                     </div>
                   </div>
@@ -179,7 +149,7 @@
         <!-- <a href="#top-menu" class="scroll-target"><i class="far fa-arrow-up"></i></a> -->
         <!--scroll-target-btn-->
       </div>
-      <div class="copy-right-area pt-30">
+      <div class="copy-right-area">
         <div class="align-items-center">
           <div class="">
             <div class="copyright text-center">
@@ -187,11 +157,9 @@
                 {{ $t("footer.copyright") }}
 
                 {{ $t("footer.copyright_done") }}
-                <span
-                  ><a href="https://www.gatetechs.com" target="_blank">
+                <span><a href="https://www.gatetechs.com" target="_blank">
                     {{ $t("footer.copyright_company") }}
-                  </a></span
-                >
+                  </a></span>
               </p>
             </div>
           </div>
@@ -205,33 +173,18 @@
     </div> -->
 
     <!-- Search Modal -->
-    <div
-      class="modal fade search-popup"
-      id="search-modal"
-      tabindex="-1"
-      role="dialog"
-      aria-labelledby="search-modal"
-      aria-hidden="true"
-    >
+    <div class="modal fade search-popup" id="search-modal" tabindex="-1" role="dialog" aria-labelledby="search-modal"
+      aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <button
-              type="button"
-              class="close"
-              data-dismiss="modal"
-              aria-label="Close"
-            >
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
           <div class="modal-body">
             <div class="select-area mb-10">
-              <select
-                class="form-control select-h50 xxx"
-                v-model="category"
-                @change="fetchOptions()"
-              >
+              <select class="form-control select-h50 xxx" v-model="category" @change="fetchOptions()">
                 <option value="" selected="">
                   {{ $t("app.choose_search") }}
                 </option>
@@ -244,28 +197,15 @@
               <div v-if="dataLoading && category" class="text-center" style="">
                 <div class="webkit-animation webkit-100per-46"></div>
               </div>
-              <select
-                class="form-control select-h50 xxx"
-                v-if="!dataLoading && category"
-                v-model="slug"
-              >
-                <option
-                  v-for="(el, index) in elements"
-                  :key="index"
-                  :value="el.slug"
-                >
+              <select class="form-control select-h50 xxx" v-if="!dataLoading && category" v-model="slug">
+                <option v-for="(el, index) in elements" :key="index" :value="el.slug">
                   {{ el.title ? el.title : el.name }}
                 </option>
               </select>
             </div>
 
             <div class="input-btn">
-              <button
-                type="button"
-                :disabled="!slug"
-                class="theme_btn theme_btn_bg large_btn"
-                @click="search()"
-              >
+              <button type="button" :disabled="!slug" class="theme_btn theme_btn_bg large_btn" @click="search()">
                 {{ $t("app.search") }}
               </button>
             </div>
@@ -327,7 +267,7 @@ export default {
       paymentStatus: 1,
     };
   },
-  mounted() {},
+  mounted() { },
   created() {
     // Auth
     if (localStorage.getItem("access_token")) {
@@ -381,7 +321,7 @@ export default {
         .catch(() => {
           this.paymentStatus = 0;
         })
-        .finally(() => {});
+        .finally(() => { });
     },
     //
     goHome() {
@@ -418,8 +358,8 @@ export default {
           this.amount_id = res.data.values[0].id;
           this.amount = res.data.values[0].amount;
         })
-        .catch(() => {})
-        .finally(() => {});
+        .catch(() => { })
+        .finally(() => { });
     },
 
     fetchOptions() {
@@ -435,7 +375,7 @@ export default {
         side = "projects";
       } else if (this.category == "reliefs") {
         side = "reliefs";
-      } 
+      }
       const options = {
         url: window.baseURL + "/" + side,
         method: "GET",
@@ -452,8 +392,8 @@ export default {
           this.elements = res.data.rows;
           this.slug = res.data.rows[0].slug;
         })
-        .catch(() => {})
-        .finally(() => {});
+        .catch(() => { })
+        .finally(() => { });
     },
 
     //
@@ -542,7 +482,7 @@ export default {
         side = "show-projects";
       } else if (this.category == "reliefs") {
         side = "show-reliefs";
-      } 
+      }
 
       this.category = "";
 
@@ -706,9 +646,26 @@ export default {
   outline: none !important;
   box-shadow: none;
 }
+
 .select-h50:focus {
   outline: none !important;
 }
+
+.footer-logo img {
+  aspect-ratio: 2 !important;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.widget_address__icon i {
+  font-size: 28px !important;
+}
+
+.semi-02-title {
+  font-size: 19px !important;
+}
+
 @media (max-width: 768px) {
   .widget_address_list {
     display: flex;
@@ -716,11 +673,13 @@ export default {
     align-items: center;
     flex-direction: column;
   }
+
   .footer-log a {
     width: 150px;
     margin-bottom: -25px;
   }
 }
+
 .custom-container {
   width: 90%;
 }
