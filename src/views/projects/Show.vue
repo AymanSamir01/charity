@@ -191,13 +191,13 @@
 
                     <div class="single-case-btns-section">
                       <!-- donate button in project details -->
-                      <!-- <button
+                      <button
                         class="theme_btn theme_btn_bg w-100"
                         :style="$i18n.locale == 'en' ? 'padding:17px' : '' "
                         @click="openPopup()"
                       >
                         {{ $t("app.donate_Now") }}
-                      </button> -->
+                      </button>
                       <!-- <button
                         class="theme_btn theme_btn_bg"
                         @click="navigateToCart"
@@ -545,13 +545,13 @@
 
                     <div class="single-case-btns-section">
                       <!-- donate button in project details -->
-                      <!-- <button
+                      <button
                         class="theme_btn theme_btn_bg w-100"
                         :style="$i18n.locale == 'en' ? 'padding:17px' : '' "
                         @click="openPopup()"
                       >
                         {{ $t("app.donate_Now") }}
-                      </button> -->
+                      </button>
                       <!-- <button
                         class="theme_btn theme_btn_bg"
                         @click="navigateToCart"

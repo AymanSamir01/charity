@@ -102,7 +102,7 @@
                     </div>
                   </div> -->
                   <div class="case-btns mt-4 d-flex justify-content-center">
-                    <!-- <a class="theme_btn theme_btn_bg" style="color: #fff">
+                    <a class="theme_btn theme_btn_bg" style="color: #fff">
                       <router-link
                         :to="{
                           name: 'show-projects',
@@ -114,7 +114,7 @@
                       <span :style="[locale == 'en' ? { left: 'auto' } : {}]"
                         ><i class="fas fa-angle-double-left"></i
                       ></span>
-                    </a> -->
+                    </a>
 
                     <a
                       :href="whatsAppNo + row.title"

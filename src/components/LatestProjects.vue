@@ -165,7 +165,7 @@
                       class="theme_btn theme_btn-whatsapp theme_btn_bg">{{ $t("app.contact") }}
                       <span :style="[locale == 'en' ? { left: 'auto' } : {}]"><i class="fab fa-whatsapp"></i></span>
                     </a>
-                    <!-- <router-link
+                    <router-link
                       :to="{
                         name: 'show-projects',
                         params: { slug: row.slug, id: row.id },
@@ -176,7 +176,7 @@
                       <span :style="[locale == 'en' ? { left: 'auto' } : {}]"
                         ><i class="fas fa-angle-double-left"></i
                       ></span>
-                    </router-link> -->
+                    </router-link>
                   </div>
 
                 </div>

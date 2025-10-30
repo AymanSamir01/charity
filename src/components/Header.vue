@@ -471,13 +471,12 @@
               </ul>
             </div>
 
-            <!-- <div class="quote-btn d-none">
+            <div class="quote-btn d-none">
               <a
-                data-toggle="modal"
-                data-target="#donation-modal"
-                href="javascript:;"
+                :href="donationLink"
+                rel="noopener noreferrer"
                 class="theme_btn theme_btn_bg"
-                aria-label="quote btn"
+                aria-label="donate now"
               >
                 {{ $t("app.donate_Now") }}
                 <span :style="[locale == 'en' ? { left: 'auto' } : {}]"
@@ -486,7 +485,7 @@
                   ></i
                 ></span>
               </a>
-            </div> -->
+            </div>
 
 
 
@@ -600,8 +599,8 @@
     </div>
 
     <div class="container-fluid">
-      <!-- <div class="quote-btn  float_Donate position-fixed top-5" style="width: fit-content;">
-      <a
+      <div class="quote-btn  float_Donate position-fixed top-5" style="width: fit-content;">
+      <!--<a
         data-toggle="modal"
         data-target="#donation-modal"
         href="javascript:;"
@@ -610,8 +609,8 @@
         aria-label="general donation"
       >
         {{ $t("app.general_donation") }}
-      </a>
-    </div> -->
+      </a>-->
+    </div>
 
       <!-- class="theme_btn theme_btn-whatsapp float_Whatsapp theme_btn_bg" -->
 
@@ -642,6 +641,7 @@ export default {
         first_name: "",
         last_name: "",
       },
+      donationLink: '',
       isLoggedIn: false,
 
       search: "",
@@ -718,10 +718,26 @@ export default {
     this.$i18n.local = this.locale;
 
     this.fetchData();
+    this.fetchDonationLink();
     this.fetchData2();
     this.fetchPayment();
   },
   methods: {
+    fetchDonationLink() {
+      const options = {
+        url: window.baseURL + "/dashboard/donation/link",
+        method: "GET",
+      };
+
+      this.$axios(options)
+        .then((res) => {
+           res.data.link ? res.data.link : "#";
+        })
+        .catch(() => {
+          this.donationLink = "#";
+        })
+        .finally(() => { });
+    },
     fetchPayment() {
       const options = {
         url: window.baseURL + "/settings/26",
